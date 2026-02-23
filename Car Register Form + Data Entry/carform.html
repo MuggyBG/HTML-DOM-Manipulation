@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zadacha 5</title>
+    <style>
+        body{
+            text-align: center;
+            justify-content: center;
+        }
+        table {
+            border-collapse: collapse; width: 100%; margin-top: 10px; 
+        }
+        th, td {
+            border: 1px solid #ddd; padding: 8px; text-align: left; 
+        }
+        th {
+            background-color: #2196F3; color: white; 
+        }
+        button{
+            padding: 8px;
+            margin: 5px;
+        }
+        #submit, #clear{
+            padding: 10px;
+            margin: 8px;
+        }
+    </style>
+</head>
+<body>
+    <form action="" id="forma" onsubmit="register(); return false;">
+        Car Brand: <input type="text" name="" id="carBrand"required> <br>
+        Car Model: <input type="text" id="carModel"required> <br>
+        Year Produced: <input type="number" id="carYear" min="1000" max="3000" required> <br>
+        Transmission:<select name="" id="carTransmission"required>
+            <option value="Manual" selected>Manual</option>
+            <option value="Semi-auto">Semi-Automatic</option>
+            <option value="Automatic">Automatic</option>
+        </select> <br>
+        Type of car: <input type="radio" name="carType" id="gas" required><label for="gas">Gas</label> 
+        <input type="radio" name="carType" id="electric"><label for="electric">Electric</label>
+        <br>
+        This car has been verified by official.<input type="checkbox" name="" id="verifyCheck"><br>
+        <input type="submit" id="submit" value="Register"> 
+        <input type="button" id="clear" value="Clear" onclick="clearForm()">
+        <br>
+    </form>
+<button onclick="showModel()">Last Registered Car Info</button> <h1 id="showModel" style="display:inline; font-size: large;"></h1>
+<button onclick="showAge()">Last Registered Car Age</button> <h1 id="showAge" style="display:inline; font-size: large;"></h1> 
+<button onclick="carHonk()">Honk</button>
+<br>
+<textarea id="output" rows="4" cols="40" style="margin: 10px;"></textarea>
+<table>
+        <thead>
+            <tr>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Is electric?</th>
+                <th>Is verified?</th>
+                <th>Transmission</th>
+            </tr>
+        </thead>
+        <tbody id="tbody">
+
+        </tbody>
+    </table>
+
+    
+
+    <script>
+        class Car {
+            constructor(brand, model, year, isElectric, transmission, isVerified){
+                this.brand = brand;
+                this.model = model;
+                this.year = Number(year);
+                this.electric = isElectric;
+                this.transmission = transmission;
+                this.isVerified = isVerified;
+            }
+            detail(){
+                let check = this.electric ? "an electric" : "NOT an electric";
+                if(this.isVerified){
+                    return `The ${this.brand} ${this.model} is ${check} car. It was made in ${this.year} and has a ${this.transmission} transmission. (verified)`;
+                }
+                return `The ${this.brand} ${this.model} is ${check} car. It was made in ${this.year} and has a ${this.transmission} transmission.`;
+            }
+            getAge(){
+                let currentYear = new Date().getFullYear();
+                return currentYear - this.year;
+            } 
+            getCar(){
+                return `${this.brand} ${this.model} ${this.transmission} made in ${this.year}`;
+            }
+            isElectric(){
+                return this.electric ? "Yes" : "No";
+            }
+            verify(){
+                return this.isVerified ? "Yes" : "No";
+            }
+            honk() {
+                alert(`${this.brand} ${this.model} says: Beep Beep Vroom Vroom!`);
+            }
+         }
+        let registeredCar;
+        const tb = document.getElementById('tbody');
+        function register(){
+        let brand = document.getElementById('carBrand').value;
+        let model = document.getElementById('carModel').value;
+        let year = document.getElementById('carYear').value;
+        let trans = document.getElementById('carTransmission').value;
+        let isElectric = document.getElementById('electric').checked;
+        let isVerified = document.getElementById('verifyCheck').checked;
+        registeredCar = new Car(brand, model, year, isElectric, trans, isVerified);
+        let row = tb.insertRow(0);
+        row.insertCell(0).innerText = registeredCar.brand;
+        row.insertCell(1).innerText = registeredCar.model;
+        row.insertCell(2).innerText = registeredCar.year;
+        row.insertCell(3).innerText = registeredCar.isElectric();
+        row.insertCell(4).innerText = registeredCar.verify();
+        row.insertCell(5).innerText = registeredCar.transmission;
+        document.getElementById('output').value = registeredCar.detail();
+        }
+
+        function showAge() {
+            if(!registeredCar) return alert("Please register a car first!");
+            document.getElementById('showAge').innerText = `Age: ${registeredCar.getAge()} years`;
+        }
+        function showModel() {
+            try{
+                document.getElementById('showModel').innerText = registeredCar.getCar();
+            } 
+            catch 
+            {
+                alert("Please register a car first!");
+            }
+        }
+        function carHonk() {
+            if(!registeredCar) return alert("Please register a car first!");
+            registeredCar.honk();
+        }
+        function clearForm() {
+            document.getElementById('forma').reset();
+            document.getElementById('output').value = "";
+            document.getElementById('showAge').innerText = "";
+            document.getElementById('showModel').innerText = "";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadacha4-String</title>
+    <style>
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        #stringManipulation, #arrayManipulation{
+            display: grid;
+            grid-template-rows: auto auto;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        #formContainer {
+            display: flex;
+            align-items: start;
+            grid-column: 1;
+            grid-row: 1;
+        }
+        #form, #arrayform {
+            background-color: #f2f2f2;
+            padding: 20px;
+            border-radius: 5px;
+            width: 250px;
+            display: grid;
+        }
+        #form #age, #arrayform #arrayage{
+            width: 150px;
+        }
+        #taContainer textarea{
+            width: 270px;
+            height: 150px;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: none;
+            grid-column: 1;
+            grid-row: 2;
+        }
+        #tableContainer {
+            margin-top: 20px;
+            grid-column: 2;
+            grid-row: 1 / span 2;
+        }
+    </style>
+</head>
+<body>
+    <h1>String Manipulation</h1>
+    <section id="stringManipulation">
+    <div id="formContainer">
+    <form action="" id="form">
+        <label for="firstName">First name:</label>
+        <input type="text" id="firstName" name="firstName">
+        <br>
+        <label for="lastName">Last name:</label>
+        <input type="text" id="lastName" name="lastName">
+        <br>
+        <label for="profession">Profession:</label>
+        <input type="text" id="profession" name="profession"> 
+        <br>
+        <label for="age">Age group:</label>
+        <select name="age" id="age">
+            <option value="under18">Under 18</option>
+            <option value="18to25">18-25</option>
+            <option value="26to35">26-35</option>
+            <option value="36to45">36-45</option>
+            <option value="over45">Over 45</option>
+        </select>
+        <br>
+        <label>Alignment:</label>
+        <div id="alignmentContainer">
+        <input type="radio" name="alignment" value="good" id="alignGood" required>
+        <label for="alignGood">I am Good</label>
+        <input type="radio" name="alignment" value="bad" id="alignBad">
+        <label for="alignBad">I am Bad</label>
+        </div>
+        <input type="submit" value="Submit"> <br>
+    </form>
+    </div>
+    <div id="taContainer">
+    <textarea name="" id="textOutput"></textarea>
+    </div>
+    <div id="tableContainer">
+    <table id="table">
+        <thead id="thead">
+        </thead>
+        <tbody id="tbodyList">
+        </tbody>
+    </table>
+    </div>
+    </section>
+    <hr>
+    <script>
+
+/*
+        Четвърта задача:
+a)	Създайте HTML документ (може и два отделни): в които да покажете използването на три метода, с които не сме работили по време на упражненията, от обекта String 
+и три метода от обекта Array, от вградените на JavaScript;
+b)	Например – (от String) такива като за търсене, замяна, промяна и други на текст или 
+(от Array) за добавяне, премахване, сортиране, намиране на елементи на масив;
+c)	Използвайте форма с текстови полета, радио-бутони, селектори и др. за въвеждане на данните и подходящ начин за показване на резултата от действието на методите – 
+по ваша идея (Използвайте опита от упражненията с формите);
+d)	Съвет – прегледайте методите на обектите, запознайте се и подберете подходящи;
+e)	Оформете приложението като стилирана (със CSS) HTML страница. 
+---
+string 
+пърив метод - replace() - в функцията sanitize() за премахване на нежелан инпут с регекс
+втори метод - trim() - в функцията inputValidation() за премахване на излишни интервали
+трети метод - toUpperCase() - в populateTable() за първо и фамилно име и професия
+---
+array във втория script таг
+*/
+        const firstName = document.getElementById('firstName')
+        firstName.required = true;
+        const lastName = document.getElementById('lastName');
+        lastName.required = true;
+        const age = document.getElementById('age');
+        age.default = "u18";
+        const profession = document.getElementById('profession');
+        const tableBody = document.getElementById('tbodyList');
+        let isGood = document.getElementById('alignGood').checked;
+        let textOutputBox = document.getElementById('textOutput');
+        let result = "";
+        let ageValue;
+        let firstNameValue = "";
+        let lastNameValue = "";
+        let professionValue = "";
+        function inputValidation(){
+            firstNameValue = sanitize(firstNameValue).trim();
+            lastNameValue = sanitize(lastNameValue).trim();
+            ageValue = sanitize(ageValue).trim();
+            professionValue = sanitize(professionValue).trim();
+        }
+        function checkAgeGroup(age){
+            switch(age){
+                case "under18":
+                    return "u18";
+                case "18to25":
+                    return "1825";
+                case "26to35":
+                    return "2635";
+                case "36to45":
+                    return "3645";
+                case "over45":
+                    return "o45";
+                default:
+                    return "N/A";
+            }
+        }
+        function sanitize(input){
+            return input.replace(/[^a-zA-Z]/g, "")
+        }
+
+        let tableTitles = (theadid) =>{
+            let thead = document.getElementById(theadid);
+            let row = document.createElement('tr');
+            let thFN = document.createElement('th');
+            thFN.textContent = "First Name";
+            let thLN = document.createElement('th');
+            thLN.textContent = "Last Name";
+            let thAge = document.createElement('th');
+            thAge.textContent = "Age Group";
+            let thProf = document.createElement('th');
+            thProf.textContent = "Profession";
+            let thAlignment = document.createElement('th');
+            thAlignment.textContent = "Alignment";
+            row.appendChild(thFN);
+            row.appendChild(thLN);
+            row.appendChild(thAge);
+            row.appendChild(thProf);
+            row.appendChild(thAlignment);
+            thead.appendChild(row);
+        }
+        tableTitles(document.getElementById('thead').id);
+        let tbProperties = () => {
+            textOutputBox.readOnly = true;
+        }
+        tbProperties();
+        
+        function populateTable(){
+            inputValidation();
+            let row = document.createElement('tr');
+            let tdFN = document.createElement('td');
+            tdFN.textContent = firstNameValue.toUpperCase();
+            let tdLN = document.createElement('td');
+            tdLN.textContent = lastNameValue.toUpperCase();
+            let tdAge = document.createElement('td');
+            tdAge.textContent = checkAgeGroup(ageValue);
+            let tdProf = document.createElement('td');
+            tdProf.textContent = professionValue == "" ? "None" : professionValue.toUpperCase();
+            let tdAlign = document.createElement('td');
+            tdAlign.textContent = isGood ? "GOOD" : "BAD";
+            tdAlign.style.color = isGood ? "green" : "red";
+            row.appendChild(tdFN);
+            row.appendChild(tdLN);
+            row.appendChild(tdAge);
+            row.appendChild(tdProf);
+            row.appendChild(tdAlign);
+            tableBody.appendChild(row);
+        }
+        function tb(){
+            populateTable();
+            result += `Success! Entry added to our database. Info:
+            First Name: ${firstNameValue}
+            Last Name: ${lastNameValue}
+            Age Group: ${checkAgeGroup(ageValue)}
+            Profession: ${professionValue}
+            Alignment: ${isGood ? "Good" : "Bad"}
+            \n`;
+            document.getElementById('textOutput').value = result;
+        }
+        
+        document.getElementById("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        tb();
+        });
+    </script>
+    <h1>Array Manipulation</h1> 
+    <section id="arrayManipulation">
+        <div id="formContainer">
+    <form action="" id="arrayform">
+        <label for="arrayfirstName">First name:</label>
+        <input type="text" id="arrayfirstName" name="arrayfirstName">
+        <br>
+        <label for="arraylastName">Last name:</label>
+        <input type="text" id="arraylastName" name="arraylastName">
+        <br>
+        <label for="arrayprofession">Profession:</label>
+        <input type="text" id="arrayprofession" name="arrayprofession"> 
+        <br>
+        <label for="arrayage">Age group:</label>
+        <select name="arrayage" id="arrayage">
+            <option value="under18">Under 18</option>
+            <option value="18to25">18-25</option>
+            <option value="26to35">26-35</option>
+            <option value="36to45">36-45</option>
+            <option value="over45">Over 45</option>
+        </select>
+        <br>
+        <label>Alignment:</label>
+        <div id="alignmentContainer">
+        <input type="radio" name="arrayalignment" value="good" id="arrayalignGood" required>
+        <label for="arrayalignGood">I am Good</label>
+        <input type="radio" name="arrayalignment" value="bad" id="arrayalignBad">
+        <label for="arrayalignBad">I am Bad</label>
+        </div>
+        <input type="submit" value="Submit"> <div><input type="checkbox" name="arrayReset" id="arrayReset"><label for="arrayReset">Reset form on submit</label></div>
+        <input type="button" id="arraydeleteBtn" value="Delete bottom element from table"> <br>
+        <input type="button" id="arrayreverseBtn" value="Reverse order">
+    </form>
+    </div>
+    <div id="taContainer">
+    <textarea name="" id="arraytextOutput"></textarea>
+    </div>
+    <div id="tableContainer">
+    <table id="arraytable">
+        <thead id="arraythead">
+        </thead>
+        <tbody id="arraytbodyList">
+        </tbody>
+    </table>
+    </div>
+    </section>
+
+    <script>
+    /*array
+    първи метод - push() - добавяне в масива database
+    втори метод - forEach() - обхождане на масива за попълване на таблицата
+    трети метод - pop() - премахване на последния елемент
+    четв. метод ако foreach не се брои - reverse() - reverseBtn event listener
+    */
+    let arrayDatabase = [];
+
+    const arrayForm = document.getElementById('arrayform'); 
+    const arrayTBody = document.getElementById('arraytbodyList');
+    const arrayMsgBox = document.getElementById('arraytextOutput');
+    const deleteBtn = document.getElementById('arraydeleteBtn');
+    const reverseBtn = document.getElementById('arrayreverseBtn');
+
+    function setupArrayHeaders() {
+        let thead = document.getElementById('arraythead');
+        tableTitles(thead.id);
+    }
+    setupArrayHeaders();
+    function renderArrayTable() {
+        arrayTBody.innerHTML = "";
+        let arrayResult = "";
+        arrayDatabase.forEach((person) => {
+            let row = document.createElement('tr');
+            let tdFN = document.createElement('td'); 
+            tdFN.textContent = person.firstName;
+            let tdLN = document.createElement('td'); 
+            tdLN.textContent = person.lastName;
+            let tdAge = document.createElement('td'); 
+            tdAge.textContent = checkAgeGroup(person.age);
+            let tdProf = document.createElement('td'); 
+            tdProf.textContent = person.profession;
+            let tdAlign = document.createElement('td'); 
+            tdAlign.textContent = person.alignment;
+            tdAlign.style.color = (person.alignment === "Good") ? "green" : "red";
+
+            row.appendChild(tdFN);
+            row.appendChild(tdLN);
+            row.appendChild(tdAge);
+            row.appendChild(tdProf);
+            row.appendChild(tdAlign);
+            arrayTBody.appendChild(row);
+            arrayResult += `Entry: ${person.firstName} ${person.lastName}\n`;
+        });
+
+        arrayMsgBox.value = arrayResult || "Database is empty.";
+    }
+
+    arrayForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        let fName = document.getElementById('arrayfirstName').value;
+        let lName = document.getElementById('arraylastName').value;
+        let prof = document.getElementById('arrayprofession').value;
+        let ageVal = document.getElementById('arrayage').value;
+        let isGood = document.getElementById('arrayalignGood').checked;
+
+        let newEntry = {
+            firstName: fName,
+            lastName: lName,
+            profession: prof,
+            age: ageVal,
+            alignment: isGood ? "Good" : "Bad"
+        };
+        arrayDatabase.push(newEntry);
+        renderArrayTable();
+        if(document.getElementById('arrayReset').checked) {
+            arrayForm.reset();
+            document.getElementById('arrayReset').checked = true;
+        }
+    });
+    deleteBtn.addEventListener('click', function() {
+        if(arrayDatabase.length > 0) {
+            arrayDatabase.pop();
+            renderArrayTable();
+        }
+    });
+    reverseBtn.addEventListener('click', function() {
+        if(arrayDatabase.length > 0) {
+            arrayDatabase.reverse();
+            renderArrayTable();
+        }
+    });
+    </script>
+</body>
+</html>

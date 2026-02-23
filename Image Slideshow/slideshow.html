@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadacha 3</title>
+    <style>
+        .btn {
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 15px ;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 10;;
+        }
+        .btn:hover { background: rgba(0,0,0,0.8); }
+        .left-btn { left: 0; bottom: 180px; }
+        .right-btn { right: -5; bottom: 180px;}
+
+        .radio{
+            padding-left: 251px;
+        }
+        
+    </style>
+</head>
+<body>
+    <button class="btn left-btn" onclick="btnChange('left')"><</button>
+    <img id="img1" src="https://www.pixelstalk.net/wp-content/uploads/2016/08/1024x768-Wallpaper-HD.jpg" width="50%" >
+    <button class="btn right-btn" onclick="btnChange('right')">></button>
+
+<div class="radio">
+    <input type="radio" name="RadioButton" id="radio1" onclick="change(0)" checked>
+    <input type="radio" name="RadioButton" id="radio2" onclick="change(1)">
+    <input type="radio" name="RadioButton" id="radio3" onclick="change(2)"> 
+    <input type="radio" name="RadioButton" id="radio4" onclick="change(3)">
+    <input type="radio" name="RadioButton" id="radio5" onclick="change(4)">
+</div>
+    
+    <script>
+        const imgLinks = [
+            "https://www.pixelstalk.net/wp-content/uploads/2016/08/1024x768-Wallpaper-HD.jpg",
+            "https://images.hdqwalls.com/download/minimal-landscape-sunrise-4k-jy-1024x768.jpg",
+            "https://cdn.wallpapersafari.com/40/50/Oh4daH.jpg",
+            "https://wallpaperbat.com/img/9003552-resolution-small-memory.jpg",
+            "https://images.wallpaperscraft.com/image/single/man_car_view_201578_1024x768.jpg"
+        ];
+        let id = idCheck(0);
+        function idCheck(param){
+            idChecked = param;
+            if(idChecked<0){
+                idChecked = 4;
+            }
+            else if(idChecked>4){
+                idChecked = 0;
+            }
+            return idChecked;
+        }
+        function change(num){
+            
+            id=idCheck(num);
+            switch (id) {
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    img1.src = imgLinks[id]; 
+                    break;
+            }
+            const radios = document.getElementsByName('RadioButton');
+            radios[id].checked = true;
+        }
+        function btnChange(param){
+            switch(param){
+                case 'left':
+                    change(idCheck(id-1))
+                    break;
+                case 'right': 
+                    change(idCheck(id+1))
+                    break;
+            }
+        }
+        
+    </script>
+</body>
+</html>

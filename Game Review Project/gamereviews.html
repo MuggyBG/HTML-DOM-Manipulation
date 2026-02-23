@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zadacha6</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        #main {
+            max-width: 940px;
+            margin: 0 auto;
+            background: #bbfc67;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        nav {
+            background: #bf51e0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a, nav button, main button, .review button,.nav-btn {
+            appearance: none;
+            -webkit-appearance: none;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 36px;
+            padding: 0 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 18px;
+            border: none;
+            cursor: pointer;
+            background: #3498db;
+            color: white !important;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .review button {
+            margin-right: 8px;
+            margin-top: 10px;
+        }
+
+        nav a:hover, nav button:hover, main button:hover, .review button:hover {
+            background: #2980b9;
+        }
+
+        .review {
+            border: 1px solid #e1e4e8;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        .game {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #2c3e50;
+        }
+
+        .author {
+            color: #888;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 5px 5px 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .review button:nth-of-type(1) {
+            background: #2ecc71;
+        }
+
+        .review button:nth-of-type(2) {
+            background: #e74c3c;
+        }
+
+        .review button:nth-of-type(3),
+        .review button:nth-of-type(4) {
+            background: #95a5a6;
+        }
+
+        .review button:nth-of-type(1):hover {
+            background: #27ae60;
+        }
+
+        .review button:nth-of-type(2):hover {
+            background: #c0392b;
+        }
+
+        .review button:nth-of-type(3):hover, .review button:nth-of-type(4):hover {
+            background: #7f8c8d;
+        }
+
+        textarea {
+            width: 300px;
+            height: 80px;
+            padding: 8px;
+            margin: 5px 150px 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            resize: none;
+            vertical-align: top;
+            max-width: 450px;
+            height: 150px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #bbfc67;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        header{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+
+    </div>
+    <script>
+        /* Шеста задача (по ваша цялостна идея - Оценява се и вашата креативност):
+1.	Създайте HTML документ, в които да покажете динамично създаване и управление на HTML елементи с използването следните свойства и методи на обекта document:
+•	createElement - навсякъде
+•	appendChild - навсякъде
+•	parentNode - ред 256 използван за първи път, но и другаде
+•	childNodes[nodenumber] - в цикъла на updateNavigation()
+•	firstChild - ред 474
+•	firstElementChild - ред 322
+•	lastChild - ред 485
+•	nextSibling - ред 479
+•	nextElementSibling - ред 412
+•	previousSibling - ред 430
+•	previousElementSibling - ред 402
+•	insertBefore() - ред 256 използван за първи път, но и другаде
+•	removeChild() - ред 288 използван за първи път, но и другаде
+•	replaceChild() - в модала ред 310
+2.	Не по-малко от четири свойства и три метода;
+3.	Изградете приложението си като подредена HTML страница (на подходящи секции), която да демонстрира навигация по елементите й и да показва по подходящ начин резултатът от използването им;
+4.	Съвет – Подберете подходящи HTML елементи за да може да демонстрирате едновременно повече от едно свойство или метод. Използвайте функции;
+5.	Оформете приложението като стилирана HTML страница (Със CSS). 
+*/
+
+        const reviewList = [];
+        const container = document.getElementById('main');
+        //проста хедър част
+        let header = document.createElement('header');
+        let headerTitle = document.createElement('h1');
+        headerTitle.innerText = `Mug's Game Review Site`;
+        header.appendChild(headerTitle);
+        container.appendChild(header);
+        //навигацията
+        let nav = document.createElement('nav');
+        let navList = document.createElement('ul');
+        let homeHref = document.createElement('a');
+        homeHref.href = '#';
+        let homeItem = document.createElement('li');
+        homeItem.innerText = 'Home';
+        let reviewsHref = document.createElement('a');
+        reviewsHref.href = '#reviewsSection';
+        let reviewsItem = document.createElement('li');
+        reviewsItem.innerText = 'Reviews';
+        homeHref.appendChild(homeItem);
+        navList.appendChild(homeHref);
+        reviewsHref.appendChild(reviewsItem);
+        navList.appendChild(reviewsHref);
+        nav.appendChild(navList);
+        container.appendChild(nav);
+
+        //главната част
+        let main = document.createElement('main');
+        let reviews = document.createElement('div');
+        container.appendChild(main);
+        reviews.id = 'reviewsSection';
+        let addReviewForm = document.createElement('button');
+        addReviewForm.innerText = 'Add Review';
+        const resetOnReview = document.createElement('input');
+        resetOnReview.type = 'checkbox';
+        resetOnReview.id = 'resetOnReview';
+        const resetLabel = document.createElement('label');
+        resetLabel.htmlFor = 'resetOnReview';
+        resetLabel.innerText = 'Reset form on review';
+        main.appendChild(addReviewForm);
+        let br = document.createElement('br');
+        main.appendChild(br);
+        main.appendChild(resetOnReview);
+        main.appendChild(resetLabel);
+        main.appendChild(reviews);
+        //елемент за селект с рейтинга в зведзи
+        const ratingSelect = document.createElement('select');
+        ratingSelect.id = 'ratingSelect';
+        const placeholderOpt = document.createElement('option');
+        placeholderOpt.value = "";
+        placeholderOpt.innerText = "Select Rating";
+        placeholderOpt.disabled = true;
+        placeholderOpt.selected = true;
+        ratingSelect.appendChild(placeholderOpt);
+        for (let i = 1; i <= 5; i++) {
+            const option = document.createElement('option');
+            option.value = i;
+            option.innerText = `${i} ★`;
+            ratingSelect.appendChild(option);
+        }
+        addReviewForm.parentNode.insertBefore(ratingSelect, addReviewForm);
+        //елемент за автора на ревюто
+        const authorInput = document.createElement('input');
+        authorInput.id = 'authorInput';
+        authorInput.placeholder = 'Your Name';
+        addReviewForm.parentNode.insertBefore(authorInput, ratingSelect);
+        //елемент за самото ревю
+        const contentInput = document.createElement('textarea');
+        contentInput.rows = "4";
+        contentInput.style.width = "100%";
+        contentInput.style.display = "block";
+        contentInput.id = 'contentInput';
+        contentInput.placeholder = 'Your Review';
+        addReviewForm.parentNode.insertBefore(contentInput, authorInput);
+        //елемент за име на игра
+        const gameInput = document.createElement('input');
+        gameInput.id = 'gameInput';
+        gameInput.placeholder = 'Game Title';
+        addReviewForm.parentNode.insertBefore(gameInput, contentInput);
+        // клас за ревюта
+        class Review {
+            constructor(author, game, reviewContent, rating) {
+                this.author = author;
+                this.reviewContent = reviewContent;
+                this.rating = rating;
+                this.game = game;
+                let time = new Date().toLocaleString(`en-UK`);
+                this.date = time;
+                this.id = "rev-" + Date.now() + Math.floor(Math.random() * 1000);
+            }
+            delete() {
+                const dad = this.element.parentNode;
+                dad.removeChild(this.element);
+
+                const index = reviewList.indexOf(this);
+                if (index > -1) {
+                    reviewList.splice(index, 1);
+                }
+                renderReview();
+            }
+            update() {
+                const overlay = document.createElement('div');
+                overlay.className = 'modal-overlay';
+                const modal = document.createElement('div');
+                modal.className = 'modal-content';
+
+                const editTitle = document.createElement('h2');
+                editTitle.innerText = 'Edit Mode';
+                modal.appendChild(editTitle);
+
+                const updateTitle = document.createElement('h2');
+                updateTitle.innerText = 'Update Review';
+                modal.addEventListener('mouseenter', function () {
+                    if (modal.contains(editTitle)) {
+                        modal.replaceChild(updateTitle, editTitle);
+                    }
+                });
+                modal.addEventListener('mouseleave', function () {
+                    if (modal.contains(updateTitle)) {
+                        modal.replaceChild(editTitle, updateTitle);
+                    }
+                });
+                const editGame = document.getElementById('gameInput').cloneNode(true);
+                const editContent = document.getElementById('contentInput').cloneNode(true);
+                const editAuthor = document.getElementById('authorInput').cloneNode(true);
+                const editRating = document.getElementById('ratingSelect').cloneNode(true);
+                if (editRating.firstElementChild.value === "") {
+                    editRating.removeChild(editRating.firstElementChild);
+                }
+                editGame.id = 'editGame';
+                editGame.value = this.game;
+
+                editContent.id = 'editContent';
+                editContent.value = this.reviewContent;
+
+                editAuthor.id = 'editAuthor';
+                editAuthor.value = this.author;
+
+                editRating.id = 'editRating';
+                editRating.value = this.rating;
+
+                modal.appendChild(editGame);
+                modal.appendChild(editContent);
+                modal.appendChild(editAuthor);
+                modal.appendChild(editRating);
+
+                const saveBtn = document.createElement('button');
+                saveBtn.innerText = 'Save Changes';
+                saveBtn.onclick = () => {
+                    this.game = editGame.value;
+                    this.reviewContent = editContent.value;
+                    this.author = editAuthor.value;
+                    this.rating = editRating.value;
+                    this.date = new Date().toLocaleString(`en-UK`);
+
+                    document.body.removeChild(overlay);
+                    renderReview();
+                };
+
+                const cancelBtn = document.createElement('button');
+                cancelBtn.innerText = 'Cancel';
+                cancelBtn.style.background = '#e74c3c';
+                cancelBtn.onclick = () => document.body.removeChild(overlay);
+
+                modal.appendChild(saveBtn);
+                modal.appendChild(cancelBtn);
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+            }
+            render() {
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = 'review';
+                reviewDiv.id = this.id;
+                const authorP = document.createElement('p');
+                authorP.className = 'author';
+                authorP.innerText = `Author: ${this.author}`;
+
+                const contentP = document.createElement('p');
+                contentP.className = 'content';
+                contentP.innerText = `Review: ${this.reviewContent}`;
+
+                const ratingP = document.createElement('p');
+                ratingP.className = 'rating';
+                ratingP.innerText = `Rating: ${this.rating}/5`;
+
+                const dateP = document.createElement('p');
+                dateP.className = 'date';
+                dateP.innerText = `Date Added: ${this.date}`;
+
+                const gameP = document.createElement('p');
+                gameP.className = 'game';
+                gameP.innerText = `Game: ${this.game}`;
+
+                const updateBtn = document.createElement('button');
+                updateBtn.innerText = 'Update Review';
+                updateBtn.onclick = () => this.update();
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.innerText = 'Delete Review';
+                deleteBtn.onclick = () => this.delete();
+
+                const moveUpBtn = document.createElement('button');
+                moveUpBtn.innerText = 'Move Up';
+                moveUpBtn.onclick = () => {
+                    let prev = reviewDiv.previousElementSibling;
+                    if (prev) {
+                        reviewDiv.parentNode.insertBefore(reviewDiv, prev);
+                    }
+                    updateNavigation();
+                };
+
+                const moveDownBtn = document.createElement('button');
+                moveDownBtn.innerText = 'Move Down';
+                moveDownBtn.onclick = () => {
+                    let next = reviewDiv.nextElementSibling;
+                    if (next) {
+                        reviewDiv.parentNode.insertBefore(next, reviewDiv);
+                    }
+                    updateNavigation();
+                };
+                reviewDiv.appendChild(gameP);
+                reviewDiv.appendChild(ratingP);
+                reviewDiv.appendChild(contentP);
+                reviewDiv.appendChild(authorP);
+                reviewDiv.appendChild(dateP);
+                reviewDiv.appendChild(updateBtn);
+                reviewDiv.appendChild(deleteBtn);
+                reviewDiv.appendChild(moveUpBtn);
+                reviewDiv.appendChild(moveDownBtn);
+
+                const buttons = [updateBtn, deleteBtn, moveUpBtn, moveDownBtn];
+                buttons.forEach(btn => {
+                    if (btn.previousSibling && btn.previousSibling.nodeType === 3) {
+                        console.log("Намерен text node между бутоните, премахвам го.");
+                        btn.parentNode.removeChild(btn.previousSibling);
+                    }
+                });
+
+                this.element = reviewDiv;
+                return reviewDiv;
+            }
+        }
+        function addReview() {
+            const author = document.getElementById('authorInput').value.trim();
+            const game = document.getElementById('gameInput').value.trim();
+            const content = document.getElementById('contentInput').value.trim();
+            const rating = Number(document.getElementById('ratingSelect').value);
+
+            if (!author || !game || !content) {
+                alert("All fields are required!");
+                return;
+            }
+
+            if (isNaN(rating) || rating < 1 || rating > 5 || rating == "") {
+                alert("Select rating!");
+                return;
+            }
+
+            const review = new Review(author, game, content, rating);
+            reviewList.push(review);
+            renderReview();
+
+            if (resetOnReview.checked) {
+                document.getElementById('authorInput').value = '';
+                document.getElementById('gameInput').value = '';
+                document.getElementById('contentInput').value = '';
+                document.getElementById('ratingSelect').value = '1';
+            }
+        }
+        addReviewForm.addEventListener('click', addReview);
+
+        function updateNavigation() {
+            const navList = document.querySelector('nav ul');
+            const reviewsSection = document.getElementById('reviewsSection');
+            const staticLinks = navList.querySelectorAll('a');
+
+            let current = navList.firstChild; 
+            while (current) {
+                if (current.nodeType === 1) { 
+            current.style.fontWeight = "bold";
+            }
+            current = current.nextSibling;
+            }
+            staticLinks.forEach(link => {
+                link.className = 'nav-btn';
+            });
+            while (navList.childNodes.length > 2) {
+                navList.removeChild(navList.lastChild);
+            }
+            
+            reviewsSection.childNodes.forEach((reviewDiv) => {
+                let li = document.createElement('li');
+                let a = document.createElement('a');
+                let gameTitle = reviewDiv.querySelector('.game').innerText.replace('Game: ', '');
+                a.innerText = gameTitle;
+                a.href = "#" + reviewDiv.id;
+                a.className = 'nav-btn';
+                a.onclick = (e) => {
+                    e.preventDefault();
+                    reviewDiv.scrollIntoView({ behavior: 'smooth' });
+                    reviewDiv.style.backgroundColor = '#ffffcc';
+                    setTimeout(() => reviewDiv.style.backgroundColor = '', 3000);
+                };
+                li.appendChild(a);
+                navList.appendChild(li);
+            });
+            for (let index = 0; index < reviewsSection.childNodes.length; index++) {
+                const element = reviewsSection.childNodes[index];
+                    console.log(`Показвам точно childNodes с индекс ${index}: ${element}`);
+                }
+        }
+        function renderReview() {
+            let section = document.getElementById('reviewsSection');
+            section.innerHTML = '';
+            reviewList.forEach((reviewObj) => {
+                const reviewElement = reviewObj.render();
+                section.appendChild(reviewElement);
+            });
+            updateNavigation();
+        }
+
+        //лични ревюта от мен за да не е празно
+        reviewList.push(new Review('Mug', 'Valorant', 'Good fast-paced shooter game. Sometimes does suck though...', 4));
+        reviewList.push(new Review('Mug', 'Lost Ark', 'Great MMORPG with stunning visuals and engaging gameplay. IYKYK', 5));
+        renderReview();
+    </script>
+</body>
+</html>
